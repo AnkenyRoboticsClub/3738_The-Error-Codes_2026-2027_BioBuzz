@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.shadowrecord;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp(group = "Path Recording")
-public class RecordPathOne extends RecordPathBase {
+public class RecordPath1 extends RecordPathBase {
     // Changes ("overrides") function getShadowFileName
     @Override
     protected String getShadowFileName() {
