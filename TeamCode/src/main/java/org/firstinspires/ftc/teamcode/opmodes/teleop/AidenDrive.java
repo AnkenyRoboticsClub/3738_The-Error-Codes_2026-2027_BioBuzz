@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.PollenManipulator;
 import org.firstinspires.ftc.teamcode.subsystems.TankDriveTrain;
 
 @TeleOp
-public class AidenStarterBot extends LinearOpMode {
+public class AidenDrive extends LinearOpMode {
     // Starter bot OpMode for 2026-2027 season
 
     // Devices and systems

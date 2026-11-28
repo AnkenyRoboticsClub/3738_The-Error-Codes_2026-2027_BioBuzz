@@ -24,8 +24,6 @@ public class StarterBot2627 extends LinearOpMode {
 
     // Statuses
     private boolean xPressed = false;
-    private boolean leftTriggerPressed = false;
-    private boolean flywheelToggle = false;
     private double manualIntakeInput = 0.0;
     private double manualFeederInput = 0.0;
     private double manualFlywheelTarget = 0.0;
@@ -57,19 +55,6 @@ public class StarterBot2627 extends LinearOpMode {
                 boolean newLaunchPress = gamepad1.x && !xPressed;
                 xPressed = gamepad1.x;
 
-                // Flywheel toggle
-                boolean leftTriggerDown = (gamepad1.left_trigger > 0.5); // Check if pressed
-                if (leftTriggerDown && !leftTriggerPressed) {
-                    // Do on press and if not previously pressed (if new press, NOT hold):
-                    flywheelToggle = !flywheelToggle; // Flip flywheel toggle
-                }
-                leftTriggerPressed = leftTriggerDown; // Track previous press (held or not held)
-
-                // Stop toggle if in auto launch sequence or reversing
-                if (newLaunchPress || gamepad1.y) {
-                    flywheelToggle = false;
-                }
-
                 // ---------- Manual controls ----------
                 // Set inputs to zero, so when input is released movement stops
                 manualIntakeInput = 0.0;
@@ -86,7 +71,7 @@ public class StarterBot2627 extends LinearOpMode {
                     manualFeederInput = RobotConstants.FEEDER_SPEED; // Forward feeder
                 }
 
-                if (flywheelToggle || gamepad1.b) {
+                if (gamepad1.left_trigger > 0.5 || gamepad1.b) {
                     manualFlywheelTarget = RobotConstants.FLYWHEEL_TARGET_VELOCITY; // Run manual flywheel
                 } else if (gamepad1.y) {
                     manualFlywheelTarget = -RobotConstants.FLYWHEEL_TARGET_VELOCITY; // Backwards!
