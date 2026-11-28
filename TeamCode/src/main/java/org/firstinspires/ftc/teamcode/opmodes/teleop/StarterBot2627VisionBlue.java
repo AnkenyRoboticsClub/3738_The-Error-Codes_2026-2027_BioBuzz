@@ -37,6 +37,7 @@ public class StarterBot2627VisionBlue extends LinearOpMode {
         // Create instances of systems
         driveTrain = new TankDriveTrain(hardwareMap);
         pollenManipulator = new PollenManipulator(hardwareMap);
+        vision = new VisionCalibration(hardwareMap);
         pollenPusher = hardwareMap.get(Servo.class, RobotConstants.SERVO_PUSHER);
 
         telemetry.addData("Status", "Running");
