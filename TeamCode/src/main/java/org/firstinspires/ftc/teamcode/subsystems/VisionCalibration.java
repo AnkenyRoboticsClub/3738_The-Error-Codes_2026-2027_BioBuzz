@@ -26,7 +26,7 @@ public class VisionCalibration {
     private final Limelight3A limelight;
 
     // Speed multiplier
-    double speedDegreeMultiplier = 0.08; // Increase for faster (CAREFUL)
+    double speedDegreeMultiplier = 0.10; // Increase for faster (CAREFUL)
     double tagXTelem = 0.0;
     double tagYTelem = 0.0;
 

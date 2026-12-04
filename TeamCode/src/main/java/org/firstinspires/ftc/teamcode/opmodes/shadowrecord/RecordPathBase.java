@@ -35,6 +35,7 @@ public abstract class RecordPathBase extends LinearOpMode {
     private double nextRecordTime = 0.0;
     private final double RECORD_INTERVAL_SECS = 0.020; // 20ms (50Hz sampling)
     private final double DRIVE_SPEED_MULTIPLIER = 1.0; // Scale down drive powers (0.4 = 40% speed)
+    private final double TURN_SPEED_MULTIPLIER = 0.5; // Scale down turn speed
     private final double DRIVE_INPUT_CURVE = 0.6;
 
     // RAM Buffer to prevent I/O blocking/lag during OpMode execution
@@ -92,6 +93,9 @@ public abstract class RecordPathBase extends LinearOpMode {
             // Filter stick inputs
             drive = (DRIVE_INPUT_CURVE*(Math.pow(drive, 3)))+((1-DRIVE_INPUT_CURVE)*drive);
             turn = (DRIVE_INPUT_CURVE*(Math.pow(turn, 3)))+((1-DRIVE_INPUT_CURVE)*turn);
+
+            // Scale turn speed
+            turn *= TURN_SPEED_MULTIPLIER;
 
             double leftPower = drive + turn;
             double rightPower = drive - turn;
