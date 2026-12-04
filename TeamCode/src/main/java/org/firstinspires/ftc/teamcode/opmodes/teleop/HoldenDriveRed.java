@@ -10,14 +10,16 @@ import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.constants.RobotConstants;
 import org.firstinspires.ftc.teamcode.subsystems.PollenManipulator;
 import org.firstinspires.ftc.teamcode.subsystems.TankDriveTrain;
+import org.firstinspires.ftc.teamcode.subsystems.VisionCalibration;
 
 @TeleOp
-public class HoldenDrive extends LinearOpMode {
+public class HoldenDriveRed extends LinearOpMode {
     // Starter bot OpMode for 2026-2027 season
 
     // Devices and systems
     private TankDriveTrain driveTrain;
     private PollenManipulator pollenManipulator;
+    private VisionCalibration vision;
 
     // Declare pollenPusher in OpMode class to properly initialize at start
     private Servo pollenPusher;
@@ -26,6 +28,7 @@ public class HoldenDrive extends LinearOpMode {
     private boolean xPressed = false;
     private boolean leftTriggerPressed = false;
     private boolean flywheelToggle = false;
+    private boolean isVisionAligned = false;
     private double manualIntakeInput = 0.0;
     private double manualFeederInput = 0.0;
     private double manualFlywheelTarget = 0.0;
@@ -36,6 +39,7 @@ public class HoldenDrive extends LinearOpMode {
         // Create instances of systems
         driveTrain = new TankDriveTrain(hardwareMap);
         pollenManipulator = new PollenManipulator(hardwareMap);
+        vision = new VisionCalibration(hardwareMap);
         pollenPusher = hardwareMap.get(Servo.class, RobotConstants.SERVO_PUSHER);
 
         telemetry.addData("Status", "Running");
@@ -76,7 +80,7 @@ public class HoldenDrive extends LinearOpMode {
                 manualFeederInput = 0.0;
                 manualFlywheelTarget = 0.0;
 
-                if (gamepad1.right_bumper || gamepad1.a) {
+                if (gamepad1.right_bumper) {
                     manualIntakeInput = RobotConstants.INTAKE_SPEED; // Forward intake
                 } else if (gamepad1.left_bumper) {
                     manualIntakeInput = -RobotConstants.INTAKE_SPEED; // Outtake
@@ -119,7 +123,13 @@ public class HoldenDrive extends LinearOpMode {
                 }
 
                 // Start system loops
-                driveTrain.drive(driveY, turn);
+                if (gamepad1.a) {
+                    // Disable drive joysticks, instead align to hive
+                    isVisionAligned = vision.rotateAndDistanceAlign(driveTrain, 31, 35);
+                } else {
+                    driveTrain.drive(driveY, turn);
+                }
+
                 pollenManipulator.run();
 
                 // Servo control for poking out pollen
